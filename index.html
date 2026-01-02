@@ -1,0 +1,1186 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="index,follow" />
+
+  <title>BlackFleet | Premium Limo & Chauffeur Service (GTA)</title>
+  <meta name="description" content="BlackFleet premium limo & chauffeur service across Mississauga, Toronto, and the GTA. Airport (YYZ) pickup/drop-off, corporate travel, and events. $100/hr. Fast booking." />
+
+  <style>
+    /* =========================
+       RESET + THEME
+       Ultra-lux: Black + Chrome + Champagne (NO GREEN)
+       Readability-first contrasts
+    ========================= */
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+      font-size: 18px;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x:hidden;
+    }
+
+    :root{
+      --bg:#070A10;          /* near-black */
+      --bg2:#0A0F1A;         /* deep slate */
+      --panel:#0F172A;       /* readable dark */
+      --panel2:#121C33;      /* lifted panel */
+      --stroke:rgba(226,232,240,.14);
+      --stroke2:rgba(226,232,240,.20);
+
+      --text:#F1F5F9;        /* high contrast white */
+      --muted:#D7E1EF;       /* readable muted */
+      --muted2:#B7C4D8;
+
+      /* Champagne accent (no neon green) */
+      --accent:#D6C7A1;
+      --accent2:#BFA77A;
+      --accent3:#E9DEC2;
+
+      --shadow: 0 22px 70px rgba(0,0,0,.55);
+      --shadow2: 0 18px 55px rgba(214,199,161,.10);
+
+      --radius: 18px;
+      --radius2: 24px;
+      --trans: all .25s cubic-bezier(.4,0,.2,1);
+      --max: 1200px;
+    }
+
+    a{color:inherit;text-decoration:none}
+    a:focus, button:focus, input:focus, textarea:focus, select:focus{
+      outline: 2px solid rgba(214,199,161,.9);
+      outline-offset: 3px;
+    }
+
+    /* =========================
+       LAYOUT UTILITIES
+    ========================= */
+    .container{max-width:var(--max);margin:0 auto;padding:0 1.25rem}
+    .section{padding:5.5rem 0;position:relative}
+    .section.tight{padding:4.25rem 0}
+    .center{text-align:center}
+    .mt-1{margin-top:.5rem}
+    .mt-2{margin-top:1rem}
+    .mt-3{margin-top:1.5rem}
+    .mt-4{margin-top:2rem}
+
+    .pill{
+      display:inline-flex;align-items:center;gap:.5rem;
+      padding:.45rem .8rem;border-radius:999px;
+      background: rgba(241,245,249,.06);
+      border:1px solid rgba(241,245,249,.12);
+      color: rgba(241,245,249,.90);
+      font-weight:800;
+      letter-spacing:.2px;
+      font-size:.9rem;
+    }
+    .pill .dot{
+      width:8px;height:8px;border-radius:50%;
+      background: linear-gradient(135deg,var(--accent3),var(--accent2));
+      box-shadow: 0 0 0 4px rgba(214,199,161,.12);
+    }
+
+    /* =========================
+       TYPOGRAPHY (READABLE)
+    ========================= */
+    h1,h2,h3{line-height:1.15}
+    h1{
+      font-size: clamp(2.35rem, 5vw, 4.25rem);
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--text) 0%, rgba(241,245,249,.78) 55%, rgba(214,199,161,.95) 100%);
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      margin-bottom: 1rem;
+    }
+    h2{
+      font-size: clamp(1.85rem, 3.6vw, 3rem);
+      letter-spacing: -0.01em;
+      background: linear-gradient(135deg, rgba(241,245,249,.95), rgba(214,199,161,.92));
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+      background-clip:text;
+      margin-bottom: .8rem;
+    }
+    h3{
+      font-size: clamp(1.25rem, 2.6vw, 1.6rem);
+      margin-bottom: .65rem;
+      color: rgba(241,245,249,.96);
+    }
+    p{color: rgba(241,245,249,.88); font-size: 1.05rem}
+    strong{color: rgba(241,245,249,.96)}
+    .lead{
+      font-size: 1.22rem;
+      color: rgba(241,245,249,.86);
+      max-width: 880px;
+      margin: 0 auto;
+    }
+    .sublead{
+      color: rgba(199,210,224,.92);
+      max-width: 900px;
+      margin: .4rem auto 0;
+      font-size: 1.08rem;
+    }
+
+    /* =========================
+       BUTTONS (CHAMPAGNE)
+    ========================= */
+    .btn{
+      display:inline-flex;align-items:center;justify-content:center;gap:.6rem;
+      padding: .95rem 1.25rem;
+      border-radius: 999px;
+      font-weight: 950;
+      letter-spacing:.2px;
+      border:1px solid transparent;
+      cursor:pointer;
+      transition: var(--trans);
+      user-select:none;
+      white-space:nowrap;
+    }
+    .btn-primary{
+      background: linear-gradient(135deg, var(--accent3), var(--accent2));
+      color: #0B0F14;
+      box-shadow: 0 18px 55px rgba(214,199,161,.18);
+      border-color: rgba(214,199,161,.22);
+    }
+    .btn-primary:hover{transform: translateY(-2px); box-shadow: 0 28px 85px rgba(214,199,161,.22)}
+    .btn-secondary{
+      background: rgba(241,245,249,.06);
+      border-color: rgba(241,245,249,.16);
+      color: rgba(241,245,249,.92);
+    }
+    .btn-secondary:hover{
+      transform: translateY(-2px);
+      border-color: rgba(214,199,161,.35);
+      background: rgba(214,199,161,.08);
+    }
+    .btn-ghost{
+      background: transparent;
+      border-color: rgba(241,245,249,.20);
+      color: rgba(241,245,249,.92);
+    }
+    .btn-ghost:hover{
+      background: rgba(241,245,249,.05);
+      transform: translateY(-2px);
+    }
+    .btn-sm{padding:.75rem 1rem;font-weight:900}
+    .btn-wide{padding: 1rem 1.6rem}
+
+    /* =========================
+       HEADER / NAV
+    ========================= */
+    .header{
+      position:fixed;top:0;left:0;right:0;z-index:1000;
+      background: rgba(7,10,16,.78);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(241,245,249,.12);
+      transition: var(--trans);
+    }
+    .header.scrolled{background: rgba(7,10,16,.90); box-shadow: 0 10px 40px rgba(0,0,0,.35)}
+    .nav{
+      max-width: calc(var(--max) + 40px);
+      margin:0 auto;
+      padding: 1rem 1.25rem;
+      display:flex;align-items:center;justify-content:space-between;gap:1rem;
+    }
+    .brand{
+      display:flex;align-items:center;gap:.8rem;
+      font-weight: 1000;
+      letter-spacing:.4px;
+      font-size: 1.25rem;
+    }
+    .brand-badge{
+      width:40px;height:40px;border-radius:12px;
+      background:
+        radial-gradient(12px 12px at 30% 30%, rgba(241,245,249,.35), transparent 60%),
+        linear-gradient(135deg, rgba(241,245,249,.10), rgba(214,199,161,.18));
+      border: 1px solid rgba(241,245,249,.18);
+      box-shadow: 0 14px 40px rgba(0,0,0,.35);
+      display:flex;align-items:center;justify-content:center;
+      color: rgba(241,245,249,.95);
+      font-weight: 1000;
+    }
+    .brand .accent{color: var(--accent)}
+    .nav-links{
+      display:flex;align-items:center;gap:1.25rem;
+      list-style:none;
+    }
+    .nav-links a{
+      color: rgba(241,245,249,.88);
+      font-weight:900;
+      font-size:1rem;
+      transition: var(--trans);
+    }
+    .nav-links a:hover{color: var(--accent3)}
+    .nav-right{display:flex;align-items:center;gap:.75rem}
+    .menu-btn{
+      display:none;
+      background: rgba(241,245,249,.06);
+      border:1px solid rgba(241,245,249,.16);
+      color: rgba(241,245,249,.92);
+      border-radius: 12px;
+      padding:.6rem .7rem;
+      cursor:pointer;
+    }
+
+    /* =========================
+       HERO (CLEAN, READABLE)
+    ========================= */
+    .hero{
+      min-height: 100vh;
+      display:flex;align-items:center;
+      padding-top: 84px;
+      position:relative;
+      overflow:hidden;
+      background:
+        radial-gradient(900px 520px at 18% 38%, rgba(214,199,161,.10), transparent 58%),
+        radial-gradient(900px 520px at 82% 52%, rgba(241,245,249,.06), transparent 62%),
+        linear-gradient(135deg, var(--bg) 0%, var(--bg2) 60%, #0A1220 100%);
+    }
+    .hero-grid{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      align-items: center;
+      position:relative;
+      z-index:1;
+      padding: 3.25rem 0 2.5rem;
+    }
+    .hero-left .kickers{
+      display:flex;flex-wrap:wrap;gap:.6rem;justify-content:flex-start;
+      margin-bottom: 1rem;
+    }
+    .hero-cta{
+      display:flex;flex-wrap:wrap;gap:.8rem;
+      margin-top: 1.5rem;
+      align-items:center;
+    }
+    .micro{
+      margin-top: 1rem;
+      color: rgba(241,245,249,.78);
+      font-weight: 800;
+      font-size:.95rem;
+    }
+    .micro strong{color: rgba(241,245,249,.95)}
+    .micro a{color: var(--accent3);text-decoration: none}
+    .micro a:hover{text-decoration: underline}
+
+    .hero-points{
+      margin-top: 1.25rem;
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:.75rem;
+      max-width: 760px;
+    }
+    .point{
+      display:flex;align-items:flex-start;gap:.75rem;
+      padding:.8rem .9rem;
+      border-radius: 14px;
+      background: rgba(241,245,249,.05);
+      border: 1px solid rgba(241,245,249,.12);
+    }
+    .point .ic{
+      width:26px;height:26px;border-radius:10px;
+      background: linear-gradient(135deg, rgba(233,222,194,.95), rgba(191,167,122,.85));
+      color:#0A0F14;
+      display:flex;align-items:center;justify-content:center;
+      font-weight:1000;
+      flex:0 0 auto;
+      box-shadow: 0 10px 30px rgba(214,199,161,.12);
+    }
+    .point .tx{font-weight:900;color: rgba(241,245,249,.94);font-size:.95rem}
+
+    /* Funnel card */
+    .funnel{
+      background: linear-gradient(135deg, rgba(241,245,249,.06), rgba(214,199,161,.06));
+      border:1px solid rgba(241,245,249,.14);
+      border-radius: var(--radius2);
+      box-shadow: var(--shadow), var(--shadow2);
+      padding: 1.25rem;
+      position:sticky;
+      top: 92px;
+    }
+    .funnel-head{
+      display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+      margin-bottom: .75rem;
+    }
+    .funnel-title{
+      font-weight: 1000;
+      font-size: 1.05rem;
+      color: rgba(241,245,249,.95);
+      letter-spacing:.2px;
+    }
+    .rate-badge{
+      padding:.4rem .7rem;border-radius:999px;
+      background: rgba(214,199,161,.12);
+      border:1px solid rgba(214,199,161,.22);
+      color: rgba(233,222,194,.98);
+      font-weight:1000;
+      font-size:.9rem;
+    }
+    .funnel-body{display:grid;gap:.75rem;margin-top:.5rem}
+    .field{display:grid;gap:.35rem;text-align:left}
+    label{
+      font-size:.85rem;
+      color: rgba(241,245,249,.84);
+      font-weight: 900;
+    }
+    input, select, textarea{
+      width:100%;
+      border-radius: 14px;
+      border:1px solid rgba(241,245,249,.18);
+      background: rgba(7,10,16,.55);
+      color: rgba(241,245,249,.96);
+      padding: .85rem .95rem;
+      font-weight: 800;
+      transition: var(--trans);
+      font-size: 1rem;
+    }
+    textarea{min-height: 92px; resize: vertical}
+    input::placeholder, textarea::placeholder{color: rgba(241,245,249,.55); font-weight: 700}
+    input:focus, select:focus, textarea:focus{
+      border-color: rgba(214,199,161,.55);
+      box-shadow: 0 0 0 4px rgba(214,199,161,.12);
+    }
+    .funnel-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.2rem}
+    .fineprint{
+      color: rgba(241,245,249,.76);
+      font-size:.85rem;
+      font-weight: 800;
+      margin-top:.25rem;
+    }
+    .fineprint span{color: rgba(233,222,194,.98); font-weight: 1000}
+    .trust-mini{
+      display:flex;gap:.7rem;flex-wrap:wrap;
+      margin-top:.9rem;
+      padding-top:.9rem;
+      border-top:1px solid rgba(241,245,249,.12);
+      color: rgba(241,245,249,.80);
+      font-weight: 900;
+      font-size:.9rem;
+    }
+    .trust-mini .chip{
+      display:inline-flex;align-items:center;gap:.5rem;
+      padding:.5rem .7rem;border-radius:999px;
+      border:1px solid rgba(241,245,249,.14);
+      background: rgba(241,245,249,.04);
+    }
+    .trust-mini .tick{
+      width:18px;height:18px;border-radius:6px;
+      background: rgba(214,199,161,.14);
+      border:1px solid rgba(214,199,161,.22);
+      display:flex;align-items:center;justify-content:center;
+      color: rgba(233,222,194,.98);
+      font-weight: 1000;
+      font-size:.75rem;
+    }
+
+    /* Trust bar */
+    .trustbar{
+      border-top:1px solid rgba(241,245,249,.10);
+      border-bottom:1px solid rgba(241,245,249,.10);
+      background: linear-gradient(135deg, rgba(241,245,249,.04), rgba(214,199,161,.04));
+      padding: 2.25rem 0;
+    }
+    .trustgrid{
+      display:grid;
+      grid-template-columns: repeat(4, minmax(0,1fr));
+      gap: 1rem;
+      text-align:center;
+    }
+    .metric{
+      padding:1.2rem 1rem;
+      border-radius: var(--radius);
+      border:1px solid rgba(241,245,249,.12);
+      background: rgba(241,245,249,.03);
+    }
+    .metric .big{
+      font-size: 1.9rem;
+      font-weight: 1000;
+      letter-spacing: -0.02em;
+      color: rgba(241,245,249,.98);
+    }
+    .metric .lab{
+      color: rgba(241,245,249,.78);
+      font-weight: 900;
+      margin-top:.25rem;
+      font-size:.95rem;
+    }
+
+    /* Cards/grids */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .card{
+      border-radius: var(--radius2);
+      background: linear-gradient(135deg, rgba(241,245,249,.04), rgba(18,28,51,.78));
+      border:1px solid rgba(241,245,249,.14);
+      padding: 1.5rem;
+      text-align:left;
+      transition: var(--trans);
+      box-shadow: 0 12px 40px rgba(0,0,0,.30);
+      position:relative;
+      overflow:hidden;
+    }
+    .card::before{
+      content:"";
+      position:absolute;top:0;left:0;right:0;height:3px;
+      background: linear-gradient(90deg, rgba(233,222,194,.9), rgba(241,245,249,.40));
+      transform: scaleX(0);
+      transform-origin:left;
+      transition: var(--trans);
+    }
+    .card:hover{transform: translateY(-6px); border-color: rgba(214,199,161,.30); box-shadow: var(--shadow)}
+    .card:hover::before{transform: scaleX(1)}
+    .card p{color: rgba(241,245,249,.82)}
+    .iconbox{
+      width:44px;height:44px;border-radius:14px;
+      background: rgba(241,245,249,.05);
+      border:1px solid rgba(241,245,249,.14);
+      display:flex;align-items:center;justify-content:center;
+      color: rgba(233,222,194,.98);
+      font-weight: 1000;
+      margin-bottom: .9rem;
+    }
+
+    /* Landing blocks */
+    .landing{
+      border-radius: 28px;
+      border:1px solid rgba(241,245,249,.12);
+      background:
+        radial-gradient(900px 480px at 15% 15%, rgba(214,199,161,.10), transparent 60%),
+        radial-gradient(900px 480px at 85% 35%, rgba(241,245,249,.06), transparent 62%),
+        linear-gradient(135deg, rgba(241,245,249,.03), rgba(18,28,51,.65));
+      padding: 2rem;
+      margin-top: 2rem;
+      text-align:left;
+      box-shadow: 0 16px 55px rgba(0,0,0,.35);
+    }
+    .landing-top{
+      display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;
+      margin-bottom: 1.25rem;
+    }
+    .landing h3{margin:0;color: rgba(241,245,249,.98)}
+    .landing .tag{
+      display:inline-flex;align-items:center;gap:.5rem;
+      padding:.45rem .75rem;border-radius:999px;
+      background: rgba(214,199,161,.12);
+      border:1px solid rgba(214,199,161,.22);
+      color: rgba(233,222,194,.98);
+      font-weight: 1000;
+      font-size:.9rem;
+    }
+    .landing-cols{
+      display:grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+    .bullets{
+      list-style:none;
+      display:grid;
+      gap:.65rem;
+      margin-top: 1rem;
+    }
+    .bullets li{
+      display:flex;gap:.65rem;align-items:flex-start;
+      color: rgba(241,245,249,.86);
+      font-weight: 900;
+    }
+    .bullets .b{
+      width:20px;height:20px;border-radius:8px;
+      background: rgba(214,199,161,.14);
+      border:1px solid rgba(214,199,161,.22);
+      display:flex;align-items:center;justify-content:center;
+      color: rgba(233,222,194,.98);
+      font-weight: 1000;
+      font-size:.8rem;
+      flex:0 0 auto;
+      margin-top:.1rem;
+    }
+    .landing-box{
+      border-radius: 18px;
+      border:1px solid rgba(241,245,249,.14);
+      background: rgba(7,10,16,.40);
+      padding: 1.1rem;
+    }
+    .price-line{
+      display:flex;align-items:baseline;justify-content:space-between;gap:1rem;
+      padding:.75rem .9rem;
+      border-radius: 16px;
+      border:1px solid rgba(241,245,249,.12);
+      background: rgba(241,245,249,.03);
+      margin-top: .75rem;
+    }
+    .price-line .left{font-weight:1000;color: rgba(241,245,249,.92)}
+    .price-line .right{
+      font-weight:1000;
+      color: rgba(233,222,194,.98);
+      letter-spacing:-.01em;
+    }
+    .landing-cta{display:flex;gap:.6rem;flex-wrap:wrap;margin-top: 1rem}
+
+    /* Fleet */
+    .fleetgrid{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .fleetcard{
+      border-radius: var(--radius2);
+      overflow:hidden;
+      border:1px solid rgba(241,245,249,.14);
+      background: linear-gradient(135deg, rgba(241,245,249,.03), rgba(18,28,51,.70));
+      box-shadow: 0 12px 40px rgba(0,0,0,.28);
+      transition: var(--trans);
+    }
+    .fleetcard:hover{transform: translateY(-6px); border-color: rgba(214,199,161,.30); box-shadow: var(--shadow)}
+    .fleetimg{
+      aspect-ratio: 4/3;
+      width:100%;
+      display:block;
+      background:
+        radial-gradient(220px 160px at 30% 30%, rgba(241,245,249,.14), transparent 62%),
+        linear-gradient(135deg, rgba(214,199,161,.10), rgba(241,245,249,.05));
+    }
+    .fleetbody{padding: 1.2rem; text-align:left}
+    .fleetbody .name{font-weight:1000;color: rgba(241,245,249,.98)}
+    .fleetbody .desc{color: rgba(241,245,249,.82); margin-top:.35rem}
+
+    /* Reviews */
+    .reviews{
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 1rem;
+      margin-top: 2rem;
+    }
+    .review{
+      border-radius: var(--radius2);
+      border:1px solid rgba(241,245,249,.14);
+      background: rgba(241,245,249,.04);
+      padding: 1.4rem;
+      text-align:left;
+      box-shadow: 0 12px 40px rgba(0,0,0,.22);
+    }
+    .stars{color: rgba(233,222,194,.98); letter-spacing:2px; font-weight:1000}
+    .quote{color: rgba(241,245,249,.84); margin-top:.7rem; font-style: italic; font-weight: 800}
+    .who{margin-top: 1rem; display:flex; align-items:center; gap:.75rem}
+    .avatar{
+      width:40px;height:40px;border-radius:14px;
+      background: rgba(214,199,161,.14);
+      border:1px solid rgba(214,199,161,.22);
+      display:flex;align-items:center;justify-content:center;
+      color: rgba(233,222,194,.98);
+      font-weight:1000;
+    }
+    .who .nm{font-weight:1000}
+    .who .loc{color: rgba(241,245,249,.70); font-weight:900; font-size:.9rem}
+
+    /* FAQ */
+    .faq{
+      max-width: 920px;
+      margin: 2rem auto 0;
+      text-align:left;
+      display:grid;
+      gap: .75rem;
+    }
+    .faqitem{
+      border-radius: 18px;
+      border:1px solid rgba(241,245,249,.14);
+      background: rgba(241,245,249,.04);
+      overflow:hidden;
+    }
+    .faqbtn{
+      width:100%;
+      background:transparent;
+      border:none;
+      padding: 1.1rem 1.15rem;
+      display:flex;align-items:center;justify-content:space-between;gap:1rem;
+      color: rgba(241,245,249,.96);
+      font-weight: 1000;
+      cursor:pointer;
+      text-align:left;
+      font-size: 1.05rem;
+    }
+    .faqbtn:hover{color: var(--accent3)}
+    .faqbtn .plus{
+      width:34px;height:34px;border-radius:12px;
+      border:1px solid rgba(241,245,249,.16);
+      background: rgba(241,245,249,.04);
+      display:flex;align-items:center;justify-content:center;
+      font-size: 1.2rem;
+      color: rgba(233,222,194,.98);
+      transition: var(--trans);
+      flex:0 0 auto;
+    }
+    .faqitem.active .faqbtn .plus{transform: rotate(45deg)}
+    .faqans{
+      max-height:0; overflow:hidden;
+      transition: max-height .28s ease;
+      border-top: 1px solid rgba(241,245,249,.12);
+    }
+    .faqans .pad{padding: 1rem 1.15rem 1.2rem; color: rgba(241,245,249,.84); font-weight: 800}
+
+    /* Footer + sticky */
+    .footer{
+      border-top: 1px solid rgba(241,245,249,.12);
+      background: rgba(7,10,16,.70);
+      padding: 3rem 0 2rem;
+    }
+    .footergrid{
+      display:grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 1rem;
+    }
+    .foot h3{margin-bottom:.8rem}
+    .foot a{color: rgba(241,245,249,.86); font-weight: 900; display:block; margin:.55rem 0}
+    .foot a:hover{color: var(--accent3)}
+    .copyright{
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top:1px solid rgba(241,245,249,.12);
+      color: rgba(241,245,249,.70);
+      font-weight: 900;
+      text-align:center;
+    }
+
+    .sticky{
+      position:fixed;
+      left:0;right:0;bottom:0;
+      background: rgba(7,10,16,.86);
+      backdrop-filter: blur(12px);
+      border-top: 1px solid rgba(241,245,249,.14);
+      z-index: 1200;
+      display:none;
+    }
+    .sticky .wrap{
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: .7rem 1.25rem;
+      display:flex;align-items:center;justify-content:space-between;gap:.75rem;
+    }
+    .sticky .msg{
+      color: rgba(241,245,249,.88);
+      font-weight: 950;
+      display:flex;gap:.6rem;align-items:center;
+    }
+    .sticky .msg .badge{
+      padding:.35rem .6rem;border-radius:999px;
+      border:1px solid rgba(214,199,161,.30);
+      background: rgba(214,199,161,.12);
+      color: rgba(233,222,194,.98);
+      font-weight: 1000;
+      font-size:.85rem;
+    }
+    .sticky .actions{display:flex;gap:.6rem;flex-wrap:wrap}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero-grid{grid-template-columns: 1fr; gap: 1.25rem}
+      .funnel{position:relative; top:0}
+      .hero-points{grid-template-columns: 1fr}
+      .trustgrid{grid-template-columns: 1fr 1fr}
+      .grid, .fleetgrid, .reviews{grid-template-columns: 1fr}
+      .landing-cols{grid-template-columns: 1fr}
+      .footergrid{grid-template-columns: 1fr}
+      .nav-links{display:none}
+      .menu-btn{display:inline-flex}
+      .sticky{display:block}
+      body{padding-bottom: 76px;}
+    }
+
+    /* Mobile menu */
+    .overlay{
+      position:fixed;inset:0;z-index:1100;
+      background: rgba(7,10,16,.92);
+      backdrop-filter: blur(14px);
+      display:none;
+    }
+    .overlay.active{display:block}
+    .panel{
+      max-width: 420px;
+      margin: 84px auto 0;
+      padding: 1rem;
+    }
+    .panelcard{
+      border-radius: 22px;
+      border:1px solid rgba(241,245,249,.14);
+      background: rgba(241,245,249,.05);
+      padding: 1rem;
+      display:grid;
+      gap:.6rem;
+    }
+    .panelcard a{
+      padding:.9rem 1rem;
+      border-radius: 16px;
+      border:1px solid rgba(241,245,249,.12);
+      background: rgba(7,10,16,.45);
+      font-weight: 1000;
+      color: rgba(241,245,249,.92);
+    }
+    .panelcard a:hover{border-color: rgba(214,199,161,.30); color: var(--accent3)}
+  </style>
+</head>
+
+<body>
+  <!-- HEADER -->
+  <header class="header" id="header">
+    <div class="nav">
+      <a class="brand" href="#home" aria-label="BlackFleet Home">
+        <span class="brand-badge">BF</span>
+        <span>Black<span class="accent">Fleet</span></span>
+      </a>
+
+      <ul class="nav-links" aria-label="Primary navigation">
+        <li><a href="#airport">Airport</a></li>
+        <li><a href="#corporate">Corporate</a></li>
+        <li><a href="#events">Events</a></li>
+        <li><a href="#fleet">Fleet</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+
+      <div class="nav-right">
+        <a class="btn btn-primary btn-sm" href="tel:+19052266336" aria-label="Call BlackFleet">Call 905-226-6336</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile menu -->
+  <div class="overlay" id="overlay" aria-hidden="true">
+    <div class="panel">
+      <div class="panelcard">
+        <a href="#airport" class="mLink">Airport</a>
+        <a href="#corporate" class="mLink">Corporate</a>
+        <a href="#events" class="mLink">Events</a>
+        <a href="#fleet" class="mLink">Fleet</a>
+        <a href="#pricing" class="mLink">Pricing</a>
+        <a href="#faq" class="mLink">FAQ</a>
+        <a href="tel:+19052266336" class="mLink">Call 905-226-6336</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div class="container">
+      <div class="hero-grid">
+        <div class="hero-left">
+          <div class="kickers">
+            <span class="pill"><span class="dot"></span> Premium Chauffeur Service</span>
+            <span class="pill"><span class="dot"></span> Mississauga • Toronto • GTA</span>
+            <span class="pill"><span class="dot"></span> Airport (YYZ) Priority</span>
+          </div>
+
+          <h1>Black car service that shows up on time — every time.</h1>
+          <p class="lead">
+            BlackFleet provides premium chauffeur rides across <strong>Mississauga</strong>, <strong>Toronto</strong>, and the <strong>GTA</strong> —
+            including <strong>YYZ airport pickup/drop-off</strong>, <strong>corporate travel</strong>, and <strong>events</strong>.
+            Simple rate: <strong>$100/hr</strong>.
+          </p>
+
+          <div class="hero-cta">
+            <a class="btn btn-primary btn-wide" href="tel:+19052266336">📞 Call 905-226-6336</a>
+            <a class="btn btn-ghost btn-wide" href="sms:+19052266336">Text to Book</a>
+          </div>
+
+          <div class="micro">
+            Fastest booking: <strong><a href="tel:+19052266336">905-226-6336</a></strong> •
+            Typical response: <strong>minutes</strong> •
+            Focus: <strong>on-time pickups</strong>
+          </div>
+
+          <div class="hero-points">
+            <div class="point"><div class="ic">✓</div><div class="tx">Airport pickup & drop-off (YYZ)</div></div>
+            <div class="point"><div class="ic">✓</div><div class="tx">Corporate rides + meetings</div></div>
+            <div class="point"><div class="ic">✓</div><div class="tx">Events + nights out (hourly)</div></div>
+            <div class="point"><div class="ic">✓</div><div class="tx">$100/hr simple pricing</div></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <section class="trustbar" aria-label="Key trust metrics">
+    <div class="container">
+      <div class="trustgrid">
+        <div class="metric"><div class="big">24/7</div><div class="lab">Availability</div></div>
+        <div class="metric"><div class="big">GTA</div><div class="lab">Coverage</div></div>
+        <div class="metric"><div class="big">YYZ</div><div class="lab">Airport Priority</div></div>
+        <div class="metric"><div class="big">$100</div><div class="lab">Per Hour</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="section" id="why">
+    <div class="container center">
+      <h2>Why BlackFleet</h2>
+      <p class="sublead">The “black car” standard: clean presentation, punctual pickups, and clear communication.</p>
+
+      <div class="grid">
+        <div class="card">
+          <div class="iconbox">⏱</div>
+          <h3>On-Time Pickup</h3>
+          <p>We confirm the plan, then execute it—no uncertainty on pickup.</p>
+        </div>
+        <div class="card">
+          <div class="iconbox">🛡</div>
+          <h3>Discreet & Professional</h3>
+          <p>Appropriate for corporate clients, VIPs, and formal events.</p>
+        </div>
+        <div class="card">
+          <div class="iconbox">✨</div>
+          <h3>Ultra-Clean Vehicles</h3>
+          <p>High standards on presentation: interior, exterior, and driver professionalism.</p>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <a class="btn btn-primary btn-wide" href="tel:+19052266336">Call 905-226-6336</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- AIRPORT -->
+  <section class="section tight" id="airport">
+    <div class="container">
+      <div class="center">
+        <h2>Airport (YYZ) Pickup & Drop-Off</h2>
+        <p class="sublead">Reliable airport transfers with clear timing and a premium experience.</p>
+      </div>
+
+      <div class="landing">
+        <div class="landing-top">
+          <div>
+            <h3>Stress-Free Airport Transfers</h3>
+            <p class="mt-1">Perfect for early departures, late arrivals, business travel, and baggage-heavy trips.</p>
+          </div>
+          <div class="tag">Most Booked</div>
+        </div>
+
+        <div class="landing-cols">
+          <div>
+            <ul class="bullets">
+              <li><span class="b">✓</span><span>Pickup timing built around your flight window</span></li>
+              <li><span class="b">✓</span><span>Room for luggage + comfortable ride quality</span></li>
+              <li><span class="b">✓</span><span>Clear confirmation before pickup</span></li>
+              <li><span class="b">✓</span><span>Mississauga, Toronto, and GTA coverage</span></li>
+            </ul>
+          </div>
+
+          <div class="landing-box">
+            <div class="price-line"><div class="left">Hourly Rate</div><div class="right">$100/hr</div></div>
+            <div class="price-line"><div class="left">Book Time</div><div class="right">Call/Text</div></div>
+            <div class="landing-cta">
+              <a class="btn btn-primary" href="tel:+19052266336">Call to Book</a>
+              <a class="btn btn-secondary" href="sms:+19052266336">Text to Book</a>
+            </div>
+            <p class="mt-2" style="color: rgba(241,245,249,.78); font-weight: 800;">
+              Tip: Add flight number in notes for better coordination.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CORPORATE -->
+  <section class="section tight" id="corporate">
+    <div class="container">
+      <div class="center">
+        <h2>Corporate Chauffeur Service</h2>
+        <p class="sublead">Executive transportation for meetings, clients, and time-sensitive schedules.</p>
+      </div>
+
+      <div class="landing">
+        <div class="landing-top">
+          <div>
+            <h3>Professional, Discreet, On-Schedule</h3>
+            <p class="mt-1">Ideal for client pickups, downtown meetings, and multi-stop corporate days.</p>
+          </div>
+          <div class="tag">Executive</div>
+        </div>
+
+        <div class="landing-cols">
+          <div>
+            <ul class="bullets">
+              <li><span class="b">✓</span><span>Reliable arrival windows + structured routing</span></li>
+              <li><span class="b">✓</span><span>Quiet cabin for calls and focus</span></li>
+              <li><span class="b">✓</span><span>Appropriate presentation for VIP clients</span></li>
+              <li><span class="b">✓</span><span>Flexible hourly blocks</span></li>
+            </ul>
+          </div>
+
+          <div class="landing-box">
+            <div class="price-line"><div class="left">Hourly Rate</div><div class="right">$100/hr</div></div>
+            <div class="price-line"><div class="left">Common Use</div><div class="right">2–4 hrs</div></div>
+            <div class="landing-cta">
+              <a class="btn btn-primary" href="tel:+19052266336">Call to Book</a>
+              <a class="btn btn-secondary" href="sms:+19052266336">Text to Book</a>
+            </div>
+            <p class="mt-2" style="color: rgba(241,245,249,.78); font-weight: 800;">
+              Tip: Add meeting address + buffer time for best results.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section class="section tight" id="events">
+    <div class="container">
+      <div class="center">
+        <h2>Events & Nights Out</h2>
+        <p class="sublead">Hourly service for weddings, dinners, concerts, and special occasions.</p>
+      </div>
+
+      <div class="landing">
+        <div class="landing-top">
+          <div>
+            <h3>Make The Night Smooth</h3>
+            <p class="mt-1">Multiple stops, return trips, and pickup coordination—handled cleanly.</p>
+          </div>
+          <div class="tag">Hourly</div>
+        </div>
+
+        <div class="landing-cols">
+          <div>
+            <ul class="bullets">
+              <li><span class="b">✓</span><span>Flexible routing + multiple stops</span></li>
+              <li><span class="b">✓</span><span>Coordinated pickups and drop-offs</span></li>
+              <li><span class="b">✓</span><span>Premium arrival for venues and photos</span></li>
+              <li><span class="b">✓</span><span>Clear hourly structure: $100/hr</span></li>
+            </ul>
+          </div>
+
+          <div class="landing-box">
+            <div class="price-line"><div class="left">Hourly Rate</div><div class="right">$100/hr</div></div>
+            <div class="price-line"><div class="left">Common Use</div><div class="right">3–5 hrs</div></div>
+            <div class="landing-cta">
+              <a class="btn btn-primary" href="tel:+19052266336">Call to Book</a>
+              <a class="btn btn-secondary" href="sms:+19052266336">Text to Book</a>
+            </div>
+            <p class="mt-2" style="color: rgba(241,245,249,.78); font-weight: 800;">
+              Tip: Add venue addresses + timing windows for each stop.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLEET -->
+  <section class="section" id="fleet">
+    <div class="container center">
+      <h2>Fleet</h2>
+      <p class="sublead">Replace placeholders with real vehicle photos when ready.</p>
+
+      <div class="fleetgrid">
+        <div class="fleetcard">
+          <div class="fleetimg" aria-label="Premium sedan image placeholder"></div>
+          <div class="fleetbody">
+            <div class="name">Premium Sedan</div>
+            <div class="desc">Best for airport rides, corporate travel, and 1–3 passengers.</div>
+          </div>
+        </div>
+        <div class="fleetcard">
+          <div class="fleetimg" aria-label="Executive SUV image placeholder"></div>
+          <div class="fleetbody">
+            <div class="name">Executive SUV</div>
+            <div class="desc">More luggage space and comfort for families or teams.</div>
+          </div>
+        </div>
+        <div class="fleetcard">
+          <div class="fleetimg" aria-label="Event limo image placeholder"></div>
+          <div class="fleetbody">
+            <div class="name">Event / Stretch (Optional)</div>
+            <div class="desc">Arrive like it matters. Best for photos and formal events.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <a class="btn btn-primary btn-wide" href="tel:+19052266336">Call to Check Availability</a>
+        <a class="btn btn-secondary btn-wide" href="tel:+19052266336">Call Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section" id="pricing">
+    <div class="container center">
+      <h2>Pricing</h2>
+      <p class="sublead">Simple pricing, no confusion. Book by phone or quick quote form.</p>
+
+      <div class="grid">
+        <div class="card">
+          <div class="iconbox">$</div>
+          <h3>$100 Per Hour</h3>
+          <p>Hourly chauffeur service across Mississauga, Toronto, and the GTA.</p>
+          <div class="mt-3"><a class="btn btn-primary" href="tel:+19052266336">Call to Book</a></div>
+        </div>
+        <div class="card">
+          <div class="iconbox">✈</div>
+          <h3>Airport (YYZ)</h3>
+          <p>Pickup/drop-off with clear timing and premium service.</p>
+          <div class="mt-3"><a class="btn btn-secondary" href="#book" onclick="prefill('Airport (YYZ) Pickup')">Quote Airport</a></div>
+        </div>
+        <div class="card">
+          <div class="iconbox">🏢</div>
+          <h3>Corporate Blocks</h3>
+          <p>Multi-stop days, client pickups, and meeting schedules.</p>
+          <div class="mt-3"><a class="btn btn-secondary" href="#book" onclick="prefill('Corporate / Meeting')">Quote Corporate</a></div>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <a class="btn btn-ghost btn-wide" href="#faq">Read FAQ</a>
+        <a class="btn btn-primary btn-wide" href="tel:+19052266336">Call to Book</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+
+  <!-- FAQ -->
+  <section class="section" id="faq">
+    <div class="container center">
+      <h2>FAQ</h2>
+      <p class="sublead">Quick answers that remove friction and increase conversions.</p>
+
+      <div class="faq" aria-label="Frequently asked questions">
+        <div class="faqitem">
+          <button class="faqbtn" type="button"><span>What areas do you serve?</span><span class="plus">+</span></button>
+          <div class="faqans"><div class="pad">Mississauga, Toronto, and the Greater Toronto Area (GTA).</div></div>
+        </div>
+        <div class="faqitem">
+          <button class="faqbtn" type="button"><span>Do you do airport pickup and drop-off (YYZ)?</span><span class="plus">+</span></button>
+          <div class="faqans"><div class="pad">Yes. We provide airport pickup and drop-off, including Pearson (YYZ).</div></div>
+        </div>
+        <div class="faqitem">
+          <button class="faqbtn" type="button"><span>What is your rate?</span><span class="plus">+</span></button>
+          <div class="faqans"><div class="pad">$100 per hour. Use the quick quote form to send trip details instantly.</div></div>
+        </div>
+        <div class="faqitem">
+          <button class="faqbtn" type="button"><span>What’s the fastest way to book?</span><span class="plus">+</span></button>
+          <div class="faqans"><div class="pad">Call <a href="tel:+19052266336" style="color:var(--accent3);font-weight:1000">905-226-6336</a> or use the quick quote to generate a ready-to-send booking text.</div></div>
+        </div>
+        <div class="faqitem">
+          <button class="faqbtn" type="button"><span>Do you do corporate and events?</span><span class="plus">+</span></button>
+          <div class="faqans"><div class="pad">Yes. We offer hourly chauffeur service for corporate travel, client pickups, weddings, dinners, concerts, and nights out.</div></div>
+        </div>
+      </div>
+
+      <div class="mt-4">
+        <a class="btn btn-secondary btn-wide" href="tel:+19052266336">Call Now</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footergrid">
+        <div class="foot">
+          <h3>BlackFleet</h3>
+          <p style="color:rgba(241,245,249,.82);font-weight:800">
+            Premium limo & chauffeur service across Mississauga, Toronto, and the GTA.
+          </p>
+          <div class="mt-3"><a class="btn btn-primary btn-wide" href="tel:+19052266336">Call 905-226-6336</a></div>
+        </div>
+
+        <div class="foot">
+          <h3>Services</h3>
+          <a href="#airport">Airport (YYZ) Pickup/Drop-Off</a>
+          <a href="#corporate">Corporate Chauffeur</a>
+          <a href="#events">Events & Nights Out</a>
+          <a href="#pricing">Pricing</a>
+        </div>
+
+        <div class="foot">
+          <h3>Booking</h3>
+          <a href="#faq">FAQ</a>
+          <a href="tel:+19052266336">Call: 905-226-6336</a>
+          <a href="#fleet">Fleet</a>
+        </div>
+      </div>
+
+      <div class="copyright">© <span id="year"></span> BlackFleet. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- STICKY MOBILE CTA -->
+  <div class="sticky" aria-label="Sticky booking bar">
+    <div class="wrap">
+      <div class="msg">
+        <span class="badge">$100/hr</span>
+        <span>Book fast: call or quick quote</span>
+      </div>
+      <div class="actions">
+        <a class="btn btn-secondary btn-sm" href="sms:+19052266336">Text</a>
+        <a class="btn btn-primary btn-sm" href="tel:+19052266336">Call</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Header shadow
+    const header = document.getElementById('header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 30) header.classList.add('scrolled');
+      else header.classList.remove('scrolled');
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu
+    const menuBtn = document.getElementById('menuBtn');
+    const overlay = document.getElementById('overlay');
+    const mLinks = document.querySelectorAll('.mLink');
+    menuBtn?.addEventListener('click', () => {
+      overlay.classList.toggle('active');
+      overlay.setAttribute('aria-hidden', overlay.classList.contains('active') ? 'false' : 'true');
+    });
+    overlay?.addEventListener('click', (e) => {
+      if (e.target === overlay) overlay.classList.remove('active');
+    });
+    mLinks.forEach(a => a.addEventListener('click', () => overlay.classList.remove('active')));
+
+    // FAQ accordion
+    document.querySelectorAll('.faqitem').forEach(item => {
+      const btn = item.querySelector('.faqbtn');
+      const ans = item.querySelector('.faqans');
+      btn.addEventListener('click', () => {
+        const isOpen = item.classList.contains('active');
+        document.querySelectorAll('.faqitem').forEach(i => {
+          i.classList.remove('active');
+          const a = i.querySelector('.faqans');
+          a.style.maxHeight = null;
+        });
+        if (!isOpen) {
+          item.classList.add('active');
+          ans.style.maxHeight = ans.scrollHeight + 'px';
+        }
+      });
+    });
+
+  </script>
+</body>
+</html>
+```
